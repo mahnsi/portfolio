@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import '../style/Gallery.css';
 import data from '../data.json'; 
+import TravelMap from './TravelMap';
 
 export default function Gallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -25,6 +26,7 @@ export default function Gallery() {
   };
 
   return (
+    <>
     <section className="gallery-section mb-4">
       <p>Gallery of some photos I took - Click to expand!</p>
       <div className="gallery-grid">
@@ -70,5 +72,7 @@ export default function Gallery() {
         </div>
       )}
     </section>
+    <TravelMap />
+    </>
   );
 }

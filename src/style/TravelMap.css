@@ -1,0 +1,90 @@
+.travel-map-wrap {
+    position: relative;
+    margin-top: 10px;
+    border: 2px inset #999;
+    background: #dff1ff; /* ocean */
+    overflow: hidden;
+    font-weight: normal;
+    text-shadow: none;
+  }
+  
+  .travel-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  
+  .travel-map:active {
+    cursor: grabbing;
+  }
+  
+  .tm-land {
+    fill: #e8e8e8;
+    stroke: none;
+  }
+  
+  .tm-visited {
+    fill: #4a98e0;
+    stroke: none;
+  }
+  
+  .tm-visited:hover {
+    fill: #ff8a8a;
+  }
+  
+  /* lines are drawn as meshes on top of the fills */
+  .tm-country-lines,
+  .tm-state-lines {
+    fill: none;
+    pointer-events: none;
+    stroke-linejoin: round;
+  }
+  
+  .tm-country-lines {
+    stroke: #5a6b7d;
+    stroke-width: 0.7;
+  }
+  
+  .tm-state-lines {
+    stroke: #7d8a97;
+    stroke-width: 0.5;
+  }
+  
+  .travel-map-controls {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .travel-map-controls button {
+    width: 28px;
+    height: 28px;
+    background: #c3c7cb;
+    border: 2px outset #999;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    color: #000;
+  }
+  
+  .travel-map-controls button:active {
+    border-style: inset;
+  }
+  
+  .travel-map-tooltip {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    background: #c3c7cb;
+    border: 2px outset #999;
+    font-size: 12px;
+    color: #000;
+  }

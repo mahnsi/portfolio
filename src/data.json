@@ -130,7 +130,16 @@
         "file": "/assets/music/ibym.mp3",
         "duration": 134
       }
-    ]
+    ],
+
+    "travel": {
+      "countries": [],
+      "regions": [
+        "CA-ON", "CA-QC", "CA-BC",
+        "US-OH", "US-IL", "US-NV", "US-MA", "US-NY",
+        "CN-CQ", "IN-GJ"
+      ]
+    }
     
 }
 
