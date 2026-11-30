@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature, mesh } from "topojson-client";
-import type { Topology, GeometryCollection } from "topojson-specification";
+import type { Topology, GeometryCollection, GeometryObject } from "topojson-specification";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import data from "../data.json";
 import "../style/TravelMap.css";
@@ -19,6 +19,9 @@ const STATES_FADE_END = 3.5;
 
 type View = { k: number; x: number; y: number };
 
+// country code of a topojson geometry (mesh() callbacks only know the generic type)
+const countryOf = (g: GeometryObject) => (g.properties as RegionProps | undefined)?.iso_a2;
+
 // keep the map from being dragged out of frame
 const clampView = ({ k, x, y }: View): View => ({
   k,
@@ -27,7 +30,7 @@ const clampView = ({ k, x, y }: View): View => ({
 });
 
 export default function TravelMap() {
-  const { countries, regions } = data.travel;
+  const { countries, regions } = data.travel as { countries: string[]; regions: string[] };
   const [topo, setTopo] = useState<Topology | null>(null);
   const [hovered, setHovered] = useState<RegionProps | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -78,9 +81,9 @@ export default function TravelMap() {
     }
 
     // coastlines + country borders (always shown)
-    const countryMesh = mesh(topo, geoms, (a, b) => a === b || a.properties.iso_a2 !== b.properties.iso_a2);
+    const countryMesh = mesh(topo, geoms, (a, b) => a === b || countryOf(a) !== countryOf(b));
     // lines between states/provinces of the same country (only shown when zoomed in)
-    const stateMesh = mesh(topo, geoms, (a, b) => a !== b && a.properties.iso_a2 === b.properties.iso_a2);
+    const stateMesh = mesh(topo, geoms, (a, b) => a !== b && countryOf(a) === countryOf(b));
 
     return {
       visited,
@@ -226,7 +229,7 @@ export default function TravelMap() {
 
   return (
     <section className="gallery-section mb-4">
-      <p>My personal travel map of places I have been to. {stats.countries} countries, {stats.regions} regions</p>
+      <p>Places I've been - {stats.countries} countries, {stats.regions} regions!</p>
 
       <div className="travel-map-wrap">
         <svg
