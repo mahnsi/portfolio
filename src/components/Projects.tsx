@@ -1,6 +1,7 @@
 import { useState } from "react";
 import data from "../data.json";
 import "../style/popup.css";
+import useEscapeKey from "../hooks/useEscapeKey";
 
 type Project = {
   name: string;
@@ -69,12 +70,16 @@ function ProjectModal({
   project: Project;
   onClose: () => void;
 }) {
+  useEscapeKey(onClose);
+
   return (
     <div
       className="fixed inset-0 z-50 grid place-items-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Project details: ${project.name}`}
+      // clicking the backdrop (not the window itself) closes it
+      onClick={(e) => e.target === e.currentTarget && onClose()}
     >
 
       {/* pop up window */}

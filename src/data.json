@@ -133,7 +133,7 @@
     ],
 
     "travel": {
-      "countries": [],
+      "countries": ["PT", "ES"],
       "regions": [
         "CA-ON", "CA-QC", "CA-BC",
         "US-OH", "US-IL", "US-NV", "US-MA", "US-NY",
