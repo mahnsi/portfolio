@@ -1,7 +1,8 @@
 import { useState } from "react";
 import data from "../data.json";
 import "../style/popup.css";
-import useEscapeKey from "../hooks/useEscapeKey";
+import Window from "./Window";
+import Modal from "./Modal";
 
 type Project = {
   name: string;
@@ -15,16 +16,7 @@ export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section className="section-w-taskbar">
-      <div className="section-taskbar">
-        My Projects
-        <div className="flex gap-1.5">
-          <div className="task-btn"></div>
-          <div className="task-btn"></div>
-          <div className="task-btn"></div>
-        </div>
-      </div>
-
+    <Window title="My Projects">
       <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-4 justify-items-center">
         {projects.map((project, i) => (
           <File key={i} project={project} onOpen={() => setSelected(project)} />
@@ -37,7 +29,7 @@ export default function Projects() {
           onClose={() => setSelected(null)}
         />
       )}
-    </section>
+    </Window>
   );
 }
 
@@ -70,43 +62,13 @@ function ProjectModal({
   project: Project;
   onClose: () => void;
 }) {
-  useEscapeKey(onClose);
-
   return (
-    <div
-      className="fixed inset-0 z-50 grid place-items-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Project details: ${project.name}`}
-      // clicking the backdrop (not the window itself) closes it
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-
-      {/* pop up window */}
-      <div className="section-w-taskbar bg-white/65">
-        {/* pop-up title bar */}
-        <div className="section-taskbar">
-          {project.name}
-
-          <div className="flex gap-1.5">
-            <div className="task-btn"/>
-            <div className="task-btn"/>
-            <button
-              type="button"
-              onClick={onClose}
-              className="task-btn-close"
-              aria-label="Close"
-              title="Close"
-            />
-          </div>
-        </div>
-
-
-        {/* pop-up body */}
-        <div className="px-4 ">
+    <Modal label={`Project details: ${project.name}`} onClose={onClose}>
+      <Window title={project.name} onClose={onClose} className="bg-white/65">
+        <div className="px-4">
           <p className="dark-blue-font">{project.description}</p>
 
-            <div className="retro-actions">
+          <div className="retro-actions">
             <a
               href={project.link}
               target="_blank"
@@ -117,8 +79,8 @@ function ProjectModal({
             </a>
           </div>
         </div>
-      </div>
-    </div>
+      </Window>
+    </Modal>
   );
 }
 

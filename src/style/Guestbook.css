@@ -9,7 +9,9 @@ body {
     border: 2px solid #666;
     box-shadow: 4px 4px 0px #999;
     padding: 20px;
-    width: 700px;
+    /* fill the window (with a 16px gap each side) but stop growing at 700px */
+    width: calc(100% - 32px);
+    max-width: 700px;
     margin: 20px auto;
     border-radius: 8px;
   }
@@ -62,6 +64,8 @@ body {
     margin-bottom: 12px;
     box-shadow: 2px 2px 0px #aaa;
     color: #000;
+    /* long links or unbroken words wrap instead of pushing the box wider */
+    overflow-wrap: anywhere;
   }
   
   .guestbook-message p {

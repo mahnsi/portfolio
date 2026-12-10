@@ -1,6 +1,7 @@
 import "../style/Guestbook.css";
 import React, { useState, useEffect } from "react";
 import { createClient } from "@supabase/supabase-js";
+import Window from "./Window";
 
 const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
@@ -74,6 +75,7 @@ export default function Guestbook() {
   }
 
   return (
+    <Window title="Guestbook">
     <div className="guestbook-container">
       <h2 className="guestbook-title">Guestbook!</h2>
       <p className="guestbook-subtitle">leave a message below</p>
@@ -149,5 +151,6 @@ export default function Guestbook() {
         )}
       </div>
     </div>
+    </Window>
   );
 }

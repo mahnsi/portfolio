@@ -1,18 +1,11 @@
+import Window from "./Window";
 import data from '../data.json';
 
 export default function Experience() {
   const { experience } = data;
 
   return (
-    <section className="section-w-taskbar">
-      <div className="section-taskbar" >
-          My Experience
-          <div className="flex gap-1.5">
-            <div className="task-btn"></div>
-            <div className="task-btn"></div>
-            <div className="task-btn"></div>
-          </div>
-        </div>
+    <Window title="My Experience">
       <div className="space-y-4 mx-6 my-4">
         {experience.map((project, index) => (
           <div
@@ -26,7 +19,7 @@ export default function Experience() {
           </div>
         ))}
       </div>
-    </section>
+    </Window>
   );
 }
 

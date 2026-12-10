@@ -1,3 +1,4 @@
+import Window from "./Window";
 import { useState } from "react";
 import data from "../data.json";
 
@@ -6,15 +7,7 @@ export default function Games() {
     const [activeGame, setActiveGame] = useState<string | null>(null);
 
     return (
-      <section className="section-w-taskbar flex flex-col h-full">
-        <div className="section-taskbar">
-          Games
-          <div className="flex gap-1.5">
-            <div className="task-btn"></div>
-            <div className="task-btn"></div>
-            <div className="task-btn"></div>
-          </div>
-        </div>
+      <Window title="Games" className="flex flex-col h-full">
   
         <ul className="flex justify-center mt-4">
             {games.map(({ name, img, url }, index) => (
@@ -44,7 +37,7 @@ export default function Games() {
         </div>
       )}
 
-    </section>
+    </Window>
     );
   }
 

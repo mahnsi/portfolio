@@ -58,6 +58,9 @@ export default function App() {
           <div className="grid grid-cols-1 gap-8 h-[500px] overflow-y-auto px-4">
             {renderContent()}
           </div>
+
+          {/* popups (<Modal>) render here so they centre on this window */}
+          <div id="modal-root" />
         </div>
 
         {/* Nav Bar */}
