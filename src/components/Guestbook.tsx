@@ -5,6 +5,9 @@ import Window from "./Window";
 
 const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
+const NAME_MAX = 40;
+const TEXT_MAX = 500;
+
 interface Message {
   id: number;
   name: string;
@@ -89,12 +92,14 @@ export default function Guestbook() {
           type="text"
           placeholder="Your name"
           value={name}
+          maxLength={NAME_MAX}
           onChange={(e) => setName(e.target.value)}
           className="w-full p-2 rounded-lg text-black"
         />
         <textarea
           placeholder="write a message..."
           value={text}
+          maxLength={TEXT_MAX}
           onChange={(e) => setText(e.target.value)}
           className="w-full p-2 rounded-lg text-black"
           rows={4}
