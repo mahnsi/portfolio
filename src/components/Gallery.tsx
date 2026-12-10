@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../style/Gallery.css';
 import data from '../data.json'; 
 import TravelMap from './TravelMap';
+import useEscapeKey from '../hooks/useEscapeKey';
 
 export default function Gallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -25,6 +26,8 @@ export default function Gallery() {
     setIsModalOpen(false);
   };
 
+  useEscapeKey(closeModal, isModalOpen);
+
   return (
     <>
     <section className="gallery-section mb-4">
@@ -47,7 +50,10 @@ export default function Gallery() {
       </div>
 
       {isModalOpen && (
-        <div className="retro-modal">
+        <>
+        {/* clicking outside the photo window closes it */}
+        <div className="retro-modal-backdrop" onClick={closeModal} />
+        <div className="retro-modal" role="dialog" aria-modal="true">
           <div className="modal-header">
             <button onClick={closeModal} className="close-btn">X</button>
           </div>
@@ -70,6 +76,7 @@ export default function Gallery() {
             <button onClick={handleNext} className="arrow-btn">❯</button>
           </div>
         </div>
+        </>
       )}
     </section>
     <TravelMap />
