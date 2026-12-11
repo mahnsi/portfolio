@@ -2,7 +2,6 @@ import { useState } from 'react';
 import '../style/Gallery.css';
 import data from '../data.json'; 
 import TravelMap from './TravelMap';
-import Window from './Window';
 import Modal from './Modal';
 
 export default function Gallery() {
@@ -28,8 +27,7 @@ export default function Gallery() {
   };
 
   return (
-    <Window title="Gallery">
-    <div className="mx-4 mt-4">
+    <>
     <section className="gallery-section mb-4">
       <p>Gallery of some photos I took - Click to expand!</p>
       <div className="gallery-grid">
@@ -78,7 +76,6 @@ export default function Gallery() {
       )}
     </section>
     <TravelMap />
-    </div>
-    </Window>
+    </>
   );
 }
