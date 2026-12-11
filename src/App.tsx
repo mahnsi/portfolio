@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Home from './components/Home';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -10,8 +10,26 @@ import NavBar from './components/NavBar';
 import MusicPlayer from './components/MusicPlayer';
 import "./style/globals.css";
 
+const SECTIONS = ['Home', 'Projects', 'Experience', 'Contact', 'Gallery', 'Guestbook', 'Games'];
+
+// "#gallery" -> "Gallery" (anything unknown or missing -> "Home")
+const sectionFromHash = () =>
+  SECTIONS.find((s) => s.toLowerCase() === window.location.hash.slice(1).toLowerCase()) ?? 'Home';
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState('Home'); // to track active section (icon clicked) . this is whats passed down to NavBar
+  const [activeSection, setActiveSection] = useState(sectionFromHash); // to track active section (icon clicked)
+
+  // the URL hash is the source of truth, so refresh, back/forward and shared links all work
+  useEffect(() => {
+    const onHashChange = () => setActiveSection(sectionFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // clicking a dock icon just changes the hash; the listener above updates the section
+  const goToSection = (section: string) => {
+    window.location.hash = section.toLowerCase();
+  };
 
   const renderContent = () => {
     switch (activeSection) {
@@ -64,7 +82,7 @@ export default function App() {
         </div>
 
         {/* Nav Bar */}
-        <NavBar setActiveSection={setActiveSection} />
+        <NavBar setActiveSection={goToSection} />
       </div>
     </main>
   );
