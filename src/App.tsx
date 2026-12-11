@@ -36,7 +36,7 @@ export default function App() {
 
   return (
     <main>
-      <div className="h-dvh bg-portfolio-bg bg-cover bg-center bg-no-repeat font-sans flex flex-col items-center justify-center p-8 relative">
+      <div className="min-h-dvh bg-portfolio-bg bg-cover bg-center bg-no-repeat font-sans flex flex-col items-center justify-center p-4 md:p-8 relative">
          {/* section for react label and music icon */}
         <div className="flex justify-between w-full px-4">
           <div className="text-white text-sm vertical-align">

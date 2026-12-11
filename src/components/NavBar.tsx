@@ -25,7 +25,7 @@ export default function NavBar({ setActiveSection,
 
   return (
     <footer className="text-white rounded-3xl pt-4 px-4 flex justify-center space-x-6 shadow-lg mt-5 backdrop-blur-lg border border-white/10">
-      <div className="flex flex-wrap gap-12">
+      <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 md:gap-12">
       {buttons.map((button, index) => (
         <IconButton
           key={index}

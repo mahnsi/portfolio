@@ -4,9 +4,9 @@ export default function Home() {
     const { aboutMe, projects } = data;
 
     return (
-        <div className="flex m-6">
+        <div className="flex flex-col md:flex-row m-2 md:m-6">
             {/* Image of Me Section */}
-            <section className="flex-1 bg-white bg-opacity-10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl p-6 items-center justify-center w-1/4">
+            <section className="flex-1 bg-white bg-opacity-10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl p-6 items-center justify-center md:w-1/4">
                 <img
                     src="../assets/me.jpg"
                     alt="A picture of me"
@@ -22,7 +22,7 @@ export default function Home() {
 
             <div className="">
             {/* Main Content (right side) */}
-            <main className="flex-1 space-y-8 ml-4">
+            <main className="flex-1 space-y-8 mt-4 md:mt-0 md:ml-4">
                 {/* About Me Section */}
                 <section className="bg-white bg-opacity-10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-xl p-6">
                     <h2 className="section-title">About Me</h2>
